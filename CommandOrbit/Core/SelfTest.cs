@@ -191,7 +191,9 @@ internal static class SelfTest
                     Add("lib/net8.0/Demo.xml", "<doc/>");
                     Add("lib/net8.0-android34.0/Demo.dll", "android");
                     Add("lib/net8.0/de/Demo.resources.dll", "satellite");
-                    Add("runtimes/win-x64/native/demo_native.dll", "native");
+                    Add("runtimes/win-x64/native/demo_native.dll", "native-x64");
+                    Add("runtimes/win-x86/native/demo_native.dll", "native-x86");
+                    Add("runtimes/win-x86/lib/net8.0/Demo.Arch.dll", "arch-x86");
                     Add("lib/net8.0/Demo.Helper.dll", "helper");
                     Add("runtimes/win/lib/net8.0/Demo.Helper.dll", "helper-win");
                     Add("runtimes/unix/lib/net8.0/Demo.Helper.dll", "helper-unix");
@@ -211,7 +213,22 @@ internal static class SelfTest
 
             if(File.Exists(Path.Combine(temp, "Demo.resources.dll"))) fails.Add("satellite extracted");
 
-            if(!File.Exists(Path.Combine(temp, "native", "demo_native.dll"))) fails.Add("native dll missing");
+            foreach(var (rid, want) in new[] { ("win-x64", "native-x64"), ("win-x86", "native-x86") })
+            {
+                var dlls = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                var native = new List<string>();
+                FeatureReferences.AddPackageFiles(temp, rid, dlls, native);
+                string? got = native.Count == 1 ? File.ReadAllText(native[0]) : null;
+
+                if(got != want) fails.Add($"{rid} native was [{got ?? native.Count + " files"}]");
+
+                if(dlls.ContainsKey("Demo.Arch.dll") != (rid == "win-x86")) fails.Add($"{rid} arch-specific lib wrong");
+            }
+
+            Directory.CreateDirectory(Path.Combine(temp, FeatureReferences.NativeFolder));
+
+            if(FeatureReferences.AddPackageFiles(temp, "win-x86", [], []) || !FeatureReferences.AddPackageFiles(temp, "win-x64", [], []))
+                fails.Add("old 64-bit package layout not detected");
 
             var deps = NuGetClient.ReadDependencies(temp);
             string depText = string.Join(",", deps.Select(d => $"{d.Id}@{d.Version}"));
@@ -242,7 +259,7 @@ internal static class SelfTest
         }
 
         bool pass = fails.Count == 0;
-        report.AppendLine($"{(pass ? "PASS" : "FAIL")}  NuGet unpacking (framework choice, deps, native, versions)" + (pass ? "" : ": " + string.Join("; ", fails)));
+        report.AppendLine($"{(pass ? "PASS" : "FAIL")}  NuGet unpacking (framework choice, deps, native, versions, {FeatureReferences.CurrentRid})" + (pass ? "" : ": " + string.Join("; ", fails)));
         return pass;
     }
 

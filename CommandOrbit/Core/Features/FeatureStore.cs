@@ -248,8 +248,18 @@ public sealed class FeatureStore
     {
         var invalid = Path.GetInvalidFileNameChars();
         var cleaned = new string(name.Trim().Select(c => invalid.Contains(c) ? '_' : c).ToArray()).TrimEnd('.', ' ');
-        return cleaned.Length == 0 ? "Feature" : cleaned;
+
+        if(cleaned.Length == 0) return "Feature";
+
+        int dot = cleaned.IndexOf('.');
+        int stem = dot >= 0 ? dot : cleaned.Length;
+        return IsReservedName(cleaned[..stem].TrimEnd()) ? cleaned.Insert(stem, "_") : cleaned;
     }
+
+    private static bool IsReservedName(string stem) =>
+        stem.ToUpperInvariant() is "CON" or "PRN" or "AUX" or "NUL" or "CONIN$" or "CONOUT$"
+        || (stem.Length == 4 && (stem.StartsWith("COM", StringComparison.OrdinalIgnoreCase) || stem.StartsWith("LPT", StringComparison.OrdinalIgnoreCase))
+            && stem[3] is >= '0' and <= '9' or '¹' or '²' or '³');
 
     public void SeedSamples()
     {

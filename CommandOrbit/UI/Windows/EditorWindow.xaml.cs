@@ -130,10 +130,13 @@ public partial class EditorWindow : Window
     {
         var dialog = new ReferencesWindow(_references, _feature?.Folder) { Owner = this };
 
-        if(dialog.ShowDialog() != true || dialog.References.SequenceEqual(_references)) return;
+        if(dialog.ShowDialog() != true) return;
+
+        _resolved = null;
+
+        if(dialog.References.SequenceEqual(_references)) return;
 
         _references = [.. dialog.References];
-        _resolved = null;
         UpdateReferencesButton();
         MarkDirty();
         SetStatus("References changed. Save to keep them (Ctrl+B checks the code against them).", "TextFaintBrush");

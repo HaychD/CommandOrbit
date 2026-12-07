@@ -89,7 +89,10 @@ public static class NuGetClient
 
             if(chosen.Count > 200) throw new InvalidOperationException("This package has too many dependencies to resolve.");
 
-            progress?.Report(new InstallProgress(pid, pver, chosen.Count, queue.Count));
+            int queued = queue.Select(q => q.Id).Where(q => !q.Equals(pid, StringComparison.OrdinalIgnoreCase) && !chosen.ContainsKey(q))
+                .Distinct(StringComparer.OrdinalIgnoreCase).Count();
+
+            progress?.Report(new InstallProgress(pid, pver, chosen.Count, queued));
             pver = await DownloadAsync(http, pid, pver, ct);
             chosen[pid] = pver;
 
@@ -113,7 +116,7 @@ public static class NuGetClient
     {
         var folder = FeatureReferences.PackageFolder(id, version);
 
-        if(File.Exists(Path.Combine(folder, ".nuspec"))) return version;
+        if(File.Exists(Path.Combine(folder, ".nuspec")) && !Directory.Exists(Path.Combine(folder, FeatureReferences.NativeFolder))) return version;
 
         string lower = id.ToLowerInvariant();
 
@@ -179,15 +182,23 @@ public static class NuGetClient
         var nuspec = zip.Entries.FirstOrDefault(e => !e.FullName.Contains('/') && e.Name.EndsWith(".nuspec", StringComparison.OrdinalIgnoreCase));
         nuspec?.ExtractToFile(Path.Combine(target, ".nuspec"));
 
-        foreach(var prefix in new[] { "lib/", "runtimes/win/lib/", "runtimes/win-x64/lib/" })
+        foreach(var prefix in new[] { "lib/", "runtimes/win/lib/" })
             ExtractBestLib(zip, prefix, target);
 
-        foreach(var e in zip.Entries.Where(e => e.Name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase)
-                     && (e.FullName.StartsWith("runtimes/win-x64/native/", StringComparison.OrdinalIgnoreCase)
-                         || e.FullName.StartsWith("runtimes/win/native/", StringComparison.OrdinalIgnoreCase))))
+        foreach(var rid in FeatureReferences.WindowsRids)
+            ExtractBestLib(zip, $"runtimes/{rid}/lib/", Path.Combine(target, FeatureReferences.RuntimesFolder, rid));
+
+        foreach(var rid in FeatureReferences.WindowsRids.Prepend("win"))
         {
-            Directory.CreateDirectory(Path.Combine(target, FeatureReferences.NativeFolder));
-            e.ExtractToFile(Path.Combine(target, FeatureReferences.NativeFolder, e.Name), overwrite: true);
+            string prefix = $"runtimes/{rid}/native/";
+
+            foreach(var e in zip.Entries.Where(e => e.FullName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)
+                         && e.Name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase)))
+            {
+                var dir = Path.Combine(target, FeatureReferences.RuntimesFolder, rid, FeatureReferences.NativeFolder);
+                Directory.CreateDirectory(dir);
+                e.ExtractToFile(Path.Combine(dir, e.Name), overwrite: true);
+            }
         }
     }
 
@@ -205,6 +216,8 @@ public static class NuGetClient
             .FirstOrDefault();
 
         if(libs.Files is null) return;
+
+        Directory.CreateDirectory(target);
 
         foreach(var e in libs.Files)
         {

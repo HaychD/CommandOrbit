@@ -75,8 +75,15 @@ public partial class App : Application
                              && favStore.Search("", favoritesOnTop: false)[0].Name == "Alpha"
                              && favStore.Search("alp", favoritesOnTop: true)[0].Name == "Alpha";
 
+                var con = favStore.Save(null, "Con", "", [], SampleFeatures.NewFeatureTemplate, null, false);
+                var lpt = favStore.Save(null, "lpt1.backup", "", [], SampleFeatures.NewFeatureTemplate, null, false);
+
+                bool reservedOk = Path.GetFileName(con.Folder) == "Con_" && Path.GetFileName(lpt.Folder) == "lpt1_.backup"
+                                  && FeatureStore.SafeFolderName("Console") == "Console" && File.Exists(con.CodePath);
+
                 Directory.Delete(favStore.Root, true);
                 report += $"{(favOk ? "PASS" : "FAIL")}  Favourites ordering\n";
+                report += $"{(reservedOk ? "PASS" : "FAIL")}  Reserved Windows names as feature names\n";
                 var stars = new Starfield { Width = 400, Height = 300, IsAnimated = true };
                 var host = new Window { Content = stars, Width = 420, Height = 340, ShowInTaskbar = false };
                 host.Show();

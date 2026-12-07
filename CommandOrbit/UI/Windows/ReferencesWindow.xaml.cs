@@ -137,11 +137,11 @@ public partial class ReferencesWindow : Window
 
             SetStatus(results.Count == 0 ? "No packages found." : $"{results.Count} packages. Add one to use it.", "TextFaintBrush");
         }
-        catch(OperationCanceledException) { }
-        catch(Exception ex) when(ex is HttpRequestException or System.Text.Json.JsonException or KeyNotFoundException)
+        catch(OperationCanceledException) when(ct.IsCancellationRequested) { }
+        catch(Exception ex) when(ex is HttpRequestException or OperationCanceledException or System.Text.Json.JsonException or KeyNotFoundException)
         {
             AppPaths.Log(ex, "NuGet search");
-            SetStatus("Couldn't reach nuget.org. Check your connection.", "DangerBrush");
+            SetStatus(ex is OperationCanceledException ? "nuget.org didn't respond in time. Try again." : "Couldn't reach nuget.org. Check your connection.", "DangerBrush");
         }
     }
 
@@ -164,14 +164,20 @@ public partial class ReferencesWindow : Window
                 : $"Added {package.Id} ({resolved.Dlls.Count} DLL{(resolved.Dlls.Count == 1 ? "" : "s")}).",
                 resolved.Dlls.Count == 0 ? "WarningBrush" : "SuccessBrush");
         }
-        catch(OperationCanceledException)
+        catch(OperationCanceledException) when(ct.IsCancellationRequested)
         {
             SetStatus($"Cancelled adding {package.Id}.", "TextFaintBrush");
         }
         catch(Exception ex)
         {
             AppPaths.Log(ex, $"NuGet install {package.Id}");
-            SetStatus(ex is HttpRequestException ? "Download failed. Check your connection." : ex.Message, "DangerBrush");
+
+            SetStatus(ex switch
+            {
+                OperationCanceledException => "nuget.org didn't respond in time. Try again.",
+                HttpRequestException => "Download failed. Check your connection.",
+                _ => ex.Message,
+            }, "DangerBrush");
         }
         finally
         {

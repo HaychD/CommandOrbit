@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 namespace CommandOrbit.Core;
 
 public static class FeatureReferences
@@ -9,7 +11,18 @@ public static class FeatureReferences
 
     internal const string ClosureFile = "closure.txt";
 
+    internal const string RuntimesFolder = "runtimes";
+
     internal const string NativeFolder = "native";
+
+    internal static readonly string[] WindowsRids = ["win-x86", "win-x64", "win-arm64"];
+
+    internal static string CurrentRid => RuntimeInformation.ProcessArchitecture switch
+    {
+        Architecture.X86 => "win-x86",
+        Architecture.Arm64 => "win-arm64",
+        _ => "win-x64",
+    };
 
     public static string NuGet(string id, string version) => $"{NuGetPrefix}{id}/{version}";
 
@@ -86,15 +99,44 @@ public static class FeatureReferences
                 continue;
             }
 
-            foreach(var dll in Directory.EnumerateFiles(folder, "*.dll"))
-                dlls.TryAdd(Path.GetFileName(dll), dll);
-
-            var nativeDir = Path.Combine(folder, NativeFolder);
-
-            if(Directory.Exists(nativeDir)) native.AddRange(Directory.EnumerateFiles(nativeDir, "*.dll"));
+            if(!AddPackageFiles(folder, CurrentRid, dlls, native))
+                problems.Add($"{id} {version} was downloaded for 64-bit Windows only. Add the package again in References to fix it.");
         }
 
         return new ResolvedReferences([.. dlls.Values.Order(StringComparer.OrdinalIgnoreCase)], native, problems);
+    }
+
+    internal static bool AddPackageFiles(string folder, string rid, Dictionary<string, string> dlls, List<string> native)
+    {
+        var ridFolder = Path.Combine(folder, RuntimesFolder, rid);
+
+        foreach(var dir in new[] { ridFolder, folder })
+        {
+            if(!Directory.Exists(dir)) continue;
+
+            foreach(var dll in Directory.EnumerateFiles(dir, "*.dll"))
+                dlls.TryAdd(Path.GetFileName(dll), dll);
+        }
+
+        foreach(var dir in new[] { Path.Combine(ridFolder, NativeFolder), Path.Combine(folder, RuntimesFolder, "win", NativeFolder) })
+        {
+            if(!Directory.Exists(dir)) continue;
+
+            foreach(var dll in Directory.EnumerateFiles(dir, "*.dll"))
+            {
+                if(!native.Exists(n => Path.GetFileName(n).Equals(Path.GetFileName(dll), StringComparison.OrdinalIgnoreCase)))
+                    native.Add(dll);
+            }
+        }
+
+        var legacy = Path.Combine(folder, NativeFolder);
+
+        if(!Directory.Exists(legacy)) return true;
+
+        if(rid != "win-x64") return false;
+
+        native.AddRange(Directory.EnumerateFiles(legacy, "*.dll"));
+        return true;
     }
 
     internal static string[] Import(IEnumerable<string> references, string featureFolder)
