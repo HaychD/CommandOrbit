@@ -1,7 +1,7 @@
 # CommandOrbit
 
 A keyboard launcher for Windows where every command is a small C# script you write yourself, called a
-feature (as simple as that seems lol).
+feature.
 
 Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd>, type part of a name and press <kbd>Enter</kbd>.
 CommandOrbit compiles the feature if it changed and runs it. Features are written and edited inside the app.
@@ -54,7 +54,7 @@ On a 1024 × 600 screen:
 
 ## Building
 
-You need Windows 10 or 11 (x64) and the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+You need Windows 10 or 11 (64-bit or 32-bit) and the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```powershell
 git clone <this repo>
@@ -72,6 +72,9 @@ dotnet publish CommandOrbit\CommandOrbit.csproj -p:PublishProfile=FrameworkDepen
 `SingleFile` (~70 MB, in `bin\publish`) runs anywhere. `FrameworkDependent` (~10 MB, in `bin\publish-lite`)
 needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0). On first launch the
 exe unpacks itself to `%TEMP%\.net\CommandOrbit`, because the compiler needs the framework files on disk.
+
+For 32-bit Windows, use `SingleFile-x86` or `FrameworkDependent-x86` instead. They publish to
+`bin\publish-x86` and `bin\publish-lite-x86`.
 
 ## Writing a feature
 

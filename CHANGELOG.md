@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.3.0
+
+### Added
+
+- 32-bit Windows (x86) builds, from the new `SingleFile-x86` and `FrameworkDependent-x86` publish profiles.
+
+### Changed
+
+- NuGet packages keep their native and architecture-specific DLLs for each Windows architecture, so 32-bit
+  and 64-bit builds can share the same downloaded packages. A package downloaded by an older version that
+  has native DLLs needs to be added again before a 32-bit build can use it.
+
+### Fixed
+
+- When nuget.org didn't respond in time, a search stayed on "Searching…" and a download said it was
+  cancelled. Both now say the server timed out.
+- Adding a package again in References (for example to repair it) had no effect until the editor was
+  reopened, because the editor kept its earlier result.
+- The "more queued" count while downloading included packages that were already queued or downloaded.
+- Features named after reserved Windows names such as "Con", "Aux" or "Com1" couldn't be saved on older
+  Windows versions. Their folder now gets an underscore ("Con_").
+
 ## 1.2.5
 
 ### Changed
