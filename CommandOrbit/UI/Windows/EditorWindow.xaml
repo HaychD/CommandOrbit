@@ -1,0 +1,137 @@
+<Window x:Class="CommandOrbit.UI.EditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:CommandOrbit.UI"
+        xmlns:ae="http://icsharpcode.net/sharpdevelop/avalonedit"
+        xmlns:core="clr-namespace:CommandOrbit.Core"
+        Title="CommandOrbit · Feature"
+        Style="{StaticResource OrbitWindow}"
+        Width="920" Height="720" MinWidth="640" MinHeight="480"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <Grid>
+        <ui:Starfield x:Name="Stars" Density="0.5" />
+
+        <Grid Margin="22,0,22,18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Height="50" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <ui:OrbitGlyph IsAnimated="False" />
+                    <TextBlock x:Name="TitleText" Text="New feature" FontSize="14" FontWeight="SemiBold"
+                               Margin="12,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+                <Button Style="{StaticResource IconButton}" Content="&#xE711;" FontSize="11"
+                        HorizontalAlignment="Right" ToolTip="Close  (Esc)" Click="Cancel_Click" />
+            </Grid>
+
+            <Grid Grid.Row="1" Margin="0,4,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="14" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.RowSpan="2" Margin="0,0,18,0" VerticalAlignment="Top">
+                    <Button Width="76" Height="76" Padding="10" Click="PickIcon_Click"
+                            Style="{StaticResource OutlineButton}" ToolTip="Choose an icon image (png, jpg, ico, bmp)">
+                        <ui:FeatureIcon x:Name="IconPreview" Width="52" Height="52" />
+                    </Button>
+                    <Button x:Name="ResetIconButton" Content="Reset icon" FontSize="11" Padding="6,3" Margin="0,4,0,0"
+                            Style="{StaticResource GhostButton}" Click="ResetIcon_Click" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Name" Style="{StaticResource Caption}" />
+                    <TextBox x:Name="NameBox" Style="{StaticResource FieldBox}" FontSize="14"
+                             TextChanged="NameBox_TextChanged" />
+                </StackPanel>
+                <StackPanel Grid.Column="3">
+                    <TextBlock Text="Keywords (comma separated)" Style="{StaticResource Caption}" />
+                    <TextBox x:Name="KeywordsBox" Style="{StaticResource FieldBox}" TextChanged="Field_TextChanged" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,10,0,0">
+                    <TextBlock Text="Description" Style="{StaticResource Caption}" />
+                    <TextBox x:Name="DescriptionBox" Style="{StaticResource FieldBox}" TextChanged="Field_TextChanged" />
+                </StackPanel>
+            </Grid>
+
+            <Border Grid.Row="2" CornerRadius="6" Background="{StaticResource CodeBgBrush}"
+                    BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="2,8,2,2">
+                <Grid>
+                    <ae:TextEditor x:Name="Code" Background="Transparent" Foreground="#D4D7DE"
+                                   FontFamily="{StaticResource MonoFont}" FontSize="13"
+                                   ShowLineNumbers="True" LineNumbersForeground="#3E434D"
+                                   HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                                   WordWrap="False" PreviewMouseWheel="Code_PreviewMouseWheel" />
+
+                    <Button x:Name="ZoomBadge" Style="{StaticResource GhostButton}" FontSize="11" Padding="7,2"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,20,18"
+                            Background="{StaticResource FieldBrush}" Visibility="Collapsed" Focusable="False"
+                            ToolTip="Reset text size  (Ctrl+0)" Click="ZoomReset_Click" />
+                </Grid>
+            </Border>
+
+            <Border x:Name="DiagnosticsPanel" Grid.Row="3" Margin="0,10,0,0" CornerRadius="6"
+                    Background="{StaticResource FieldBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                    Padding="4" Visibility="Collapsed">
+                <ListBox x:Name="DiagnosticsList" Style="{StaticResource OrbitList}" MaxHeight="130"
+                         ItemContainerStyle="{StaticResource OrbitItem}"
+                         MouseLeftButtonUp="DiagnosticsList_MouseLeftButtonUp">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type core:CompileDiagnostic}">
+                            <DockPanel Margin="-2,-3" Cursor="Hand">
+                                <Ellipse x:Name="Dot" Width="6" Height="6" Fill="{StaticResource DangerBrush}"
+                                         Margin="0,0,10,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Where}" Width="90" Foreground="{StaticResource TextFaintBrush}"
+                                           FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Id}" Width="66" Foreground="{StaticResource TextFaintBrush}"
+                                           FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontSize="12.5" />
+                            </DockPanel>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding IsError}" Value="False">
+                                    <Setter TargetName="Dot" Property="Fill" Value="{StaticResource WarningBrush}" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+
+            <Grid Grid.Row="4" Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <DockPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                    <Ellipse x:Name="StatusDot" Width="6" Height="6" Fill="{StaticResource TextFaintBrush}" Margin="2,0,10,0" />
+                    <TextBlock x:Name="StatusText" Foreground="{StaticResource TextDimBrush}" FontSize="12.5"
+                               TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="ReferencesButton" Content="References" Style="{StaticResource OutlineButton}"
+                            Margin="0,0,16,0" Click="References_Click"
+                            ToolTip="Extra DLLs and NuGet packages this feature uses" />
+                    <Button Content="Cancel" Style="{StaticResource GhostButton}" Click="Cancel_Click" />
+                    <Button Content="Check code" Style="{StaticResource OutlineButton}" Margin="8,0,0,0" Click="Validate_Click" />
+                    <Button Content="Save" Style="{StaticResource OutlineButton}" Margin="8,0,0,0" Click="Save_Click" />
+                    <Button Content="Save and run" Style="{StaticResource AccentButton}" Margin="8,0,0,0" Click="SaveRun_Click" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+<SyntaxDefinition name="C# Dark" extensions=".cs" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+    <Color name="Comment" foreground="#5C6370" fontStyle="italic" />
+    <Color name="String" foreground="#C9B48A" />
+    <Color name="Char" foreground="#C9B48A" />
+    <Color name="Number" foreground="#B4C4A0" />
+    <Color name="Preprocessor" foreground="#7A808C" />
+    <Color name="Keyword" foreground="#8FA3C8" />
+    <Color name="ControlKeyword" foreground="#A99BC4" />
+    <Color name="TypeKeyword" foreground="#8FA3C8" />
+    <Color name="Literal" foreground="#8FA3C8" />
+    <Color name="MethodCall" foreground="#D6D2B4" />
+    <Color name="Type" foreground="#94BBAE" />
+    <Color name="Punctuation" foreground="#9AA0AB" />
+    <Color name="Interpolation" foreground="#D79A86" />
+    <Color name="InterpolationCode" foreground="#D4D7DE" />
+    <Color name="FormatSpecifier" foreground="#A89A7C" />
+
+    <RuleSet name="Hole">
+        <Span color="FormatSpecifier" begin=":(?=[^(){}&quot;]*\})" end="(?=\})" />
+        <Import ruleSet="Code" />
+    </RuleSet>
+
+    <RuleSet name="Interpolated">
+        <Span begin="\\" end="." />
+        <Span begin="\{\{" end="" />
+        <Span color="InterpolationCode" ruleSet="Hole">
+            <Begin color="Interpolation">\{</Begin>
+            <End color="Interpolation">\}</End>
+        </Span>
+    </RuleSet>
+    <RuleSet name="InterpolatedVerbatim">
+        <Span begin="&quot;&quot;" end="" />
+        <Span begin="\{\{" end="" />
+        <Span color="InterpolationCode" ruleSet="Hole">
+            <Begin color="Interpolation">\{</Begin>
+            <End color="Interpolation">\}</End>
+        </Span>
+    </RuleSet>
+    <RuleSet name="InterpolatedRaw1">
+        <Span color="InterpolationCode" ruleSet="Hole">
+            <Begin color="Interpolation">\{</Begin>
+            <End color="Interpolation">\}</End>
+        </Span>
+    </RuleSet>
+    <RuleSet name="InterpolatedRaw2">
+        <Span color="InterpolationCode" ruleSet="Hole">
+            <Begin color="Interpolation">\{\{</Begin>
+            <End color="Interpolation">\}\}</End>
+        </Span>
+    </RuleSet>
+
+    <RuleSet name="Code">
+        <Span color="Comment" begin="//" />
+        <Span color="Comment" multiline="true" begin="/\*" end="\*/" />
+        <Span color="Preprocessor" begin="\#" />
+
+        <Span color="String" multiline="true" begin="\$\$+&quot;&quot;&quot;" end="&quot;&quot;&quot;" ruleSet="InterpolatedRaw2" />
+        <Span color="String" multiline="true" begin="\$&quot;&quot;&quot;" end="&quot;&quot;&quot;" ruleSet="InterpolatedRaw1" />
+        <Span color="String" multiline="true" begin="(\$@|@\$)&quot;" end="&quot;" ruleSet="InterpolatedVerbatim" />
+        <Span color="String" begin="\$&quot;" end="&quot;" ruleSet="Interpolated" />
+
+        <Span color="String" multiline="true" begin="&quot;&quot;&quot;" end="&quot;&quot;&quot;" />
+        <Span color="String" multiline="true" begin="@&quot;" end="&quot;">
+            <RuleSet>
+                <Span begin="&quot;&quot;" end="" />
+            </RuleSet>
+        </Span>
+        <Span color="String" begin="&quot;" end="&quot;">
+            <RuleSet>
+                <Span begin="\\" end="." />
+            </RuleSet>
+        </Span>
+        <Span color="Char" begin="'" end="'">
+            <RuleSet>
+                <Span begin="\\" end="." />
+            </RuleSet>
+        </Span>
+
+        <Keywords color="ControlKeyword">
+            <Word>if</Word><Word>else</Word><Word>switch</Word><Word>case</Word><Word>default</Word>
+            <Word>for</Word><Word>foreach</Word><Word>while</Word><Word>do</Word><Word>break</Word>
+            <Word>continue</Word><Word>return</Word><Word>goto</Word><Word>throw</Word><Word>try</Word>
+            <Word>catch</Word><Word>finally</Word><Word>yield</Word><Word>await</Word><Word>when</Word>
+            <Word>using</Word><Word>lock</Word>
+        </Keywords>
+
+        <Keywords color="TypeKeyword">
+            <Word>bool</Word><Word>byte</Word><Word>sbyte</Word><Word>char</Word><Word>decimal</Word>
+            <Word>double</Word><Word>float</Word><Word>int</Word><Word>uint</Word><Word>long</Word>
+            <Word>ulong</Word><Word>short</Word><Word>ushort</Word><Word>object</Word><Word>string</Word>
+            <Word>void</Word><Word>var</Word><Word>dynamic</Word><Word>nint</Word><Word>nuint</Word>
+        </Keywords>
+
+        <Keywords color="Literal">
+            <Word>true</Word><Word>false</Word><Word>null</Word><Word>this</Word><Word>base</Word>
+        </Keywords>
+
+        <Keywords color="Keyword">
+            <Word>public</Word><Word>private</Word><Word>protected</Word><Word>internal</Word><Word>static</Word>
+            <Word>readonly</Word><Word>const</Word><Word>class</Word><Word>struct</Word><Word>record</Word>
+            <Word>interface</Word><Word>enum</Word><Word>namespace</Word><Word>new</Word><Word>abstract</Word>
+            <Word>sealed</Word><Word>virtual</Word><Word>override</Word><Word>async</Word><Word>partial</Word>
+            <Word>is</Word><Word>as</Word><Word>in</Word><Word>out</Word><Word>ref</Word><Word>params</Word>
+            <Word>typeof</Word><Word>sizeof</Word><Word>nameof</Word><Word>get</Word>
+            <Word>set</Word><Word>init</Word><Word>value</Word><Word>event</Word><Word>delegate</Word>
+            <Word>operator</Word><Word>implicit</Word><Word>explicit</Word><Word>unsafe</Word><Word>fixed</Word>
+            <Word>checked</Word><Word>unchecked</Word><Word>extern</Word><Word>volatile</Word><Word>global</Word>
+            <Word>not</Word><Word>and</Word><Word>or</Word><Word>with</Word><Word>required</Word><Word>file</Word>
+            <Word>select</Word><Word>from</Word><Word>where</Word><Word>orderby</Word><Word>let</Word>
+        </Keywords>
+
+        <Rule color="MethodCall">\b[\d\w_]+(?=\s*\()</Rule>
+        <Rule color="Type">\b[A-Z][a-zA-Z0-9_]*\b</Rule>
+
+        <Rule color="Number">
+            \b0[xX][0-9a-fA-F_]+[uUlL]*
+            |    \b0[bB][01_]+[uUlL]*
+            |    (\b\d[\d_]*(\.[0-9_]+)?|\.[0-9]+)([eE][+-]?[0-9]+)?[fFdDmMuUlL]*
+        </Rule>
+
+        <Rule color="Punctuation">[?,.;()\[\]{}+\-/%*&lt;&gt;^+~!|&amp;=:]+</Rule>
+    </RuleSet>
+
+    <RuleSet>
+        <Import ruleSet="Code" />
+    </RuleSet>
+</SyntaxDefinition>

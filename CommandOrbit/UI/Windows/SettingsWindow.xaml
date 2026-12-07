@@ -1,0 +1,166 @@
+<Window x:Class="CommandOrbit.UI.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:CommandOrbit.UI"
+        Title="CommandOrbit · Settings"
+        Style="{StaticResource OrbitWindow}"
+        Width="460" Height="540" FontSize="12.5" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <Window.Resources>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Foreground" Value="{StaticResource TextFaintBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,1,0,0" />
+        </Style>
+        <Style x:Key="Row" TargetType="CheckBox" BasedOn="{StaticResource ToggleSwitch}">
+            <Setter Property="Margin" Value="0,3" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <ui:Starfield x:Name="Stars" Density="0.6" />
+
+        <Grid Margin="20,0,6,14">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Height="44" Margin="0,0,14,0" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <ui:OrbitGlyph IsAnimated="False" />
+                    <TextBlock Text="Settings" FontSize="14" FontWeight="SemiBold" Margin="12,0,0,0"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+                <Button Style="{StaticResource IconButton}" Content="&#xE711;" FontSize="11"
+                        HorizontalAlignment="Right" Click="Cancel_Click" />
+            </Grid>
+
+            <ScrollViewer x:Name="Scroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False">
+                <StackPanel Margin="0,2,14,8">
+                    <TextBlock Text="Shortcut" Style="{StaticResource Caption}" Margin="1,4,0,4" />
+                    <TextBox x:Name="HotkeyBox" Style="{StaticResource FieldBox}" IsReadOnly="True" FontSize="13"
+                             Cursor="Hand" IsReadOnlyCaretVisible="False"
+                             PreviewKeyDown="HotkeyBox_PreviewKeyDown"
+                             GotKeyboardFocus="HotkeyBox_GotKeyboardFocus" LostKeyboardFocus="HotkeyBox_LostKeyboardFocus" />
+                    <TextBlock x:Name="HotkeyHint" Text="Click the box, then press the new key combination."
+                               FontSize="11" Foreground="{StaticResource TextFaintBrush}" Margin="1,4,0,0" />
+
+                    <TextBlock Text="Behaviour" Style="{StaticResource Caption}" Margin="1,14,0,3" />
+                    <CheckBox x:Name="HideOnFocusLossBox" Style="{StaticResource Row}"
+                              Content="Hide the launcher when it loses focus" />
+                    <CheckBox x:Name="StartWithWindowsBox" Style="{StaticResource Row}">
+                        <StackPanel>
+                            <TextBlock Text="Start with Windows" />
+                            <TextBlock Style="{StaticResource Hint}" Text="Starts quietly in the tray, no splash screen." />
+                        </StackPanel>
+                    </CheckBox>
+                    <CheckBox x:Name="SplashBox" Style="{StaticResource Row}">
+                        <StackPanel>
+                            <TextBlock Text="Show the splash screen at startup" />
+                            <TextBlock Style="{StaticResource Hint}" Text="Lists each loading step. Off starts ~1 s sooner." />
+                        </StackPanel>
+                    </CheckBox>
+
+                    <TextBlock Text="Launcher" Style="{StaticResource Caption}" Margin="1,14,0,3" />
+                    <CheckBox x:Name="FavoritesBox" Style="{StaticResource Row}">
+                        <StackPanel>
+                            <TextBlock Text="Show favourites at the top" />
+                            <TextBlock Style="{StaticResource Hint}" Text="When the search is empty. Star with Ctrl+D." />
+                        </StackPanel>
+                    </CheckBox>
+                    <Grid Margin="0,5,0,2">
+                        <TextBlock Text="Visible results before scrolling" VerticalAlignment="Center" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Slider x:Name="ResultsSlider" Width="130" Minimum="3" Maximum="15" IsSnapToTickEnabled="True"
+                                    TickFrequency="1" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Value, ElementName=ResultsSlider}" Width="24" TextAlignment="Right"
+                                       VerticalAlignment="Center" Foreground="{StaticResource TextDimBrush}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Editor" Style="{StaticResource Caption}" Margin="1,14,0,3" />
+                    <CheckBox x:Name="SmoothCaretBox" Style="{StaticResource Row}">
+                        <StackPanel>
+                            <TextBlock Text="Smooth caret animation" />
+                            <TextBlock Style="{StaticResource Hint}" Text="The cursor glides as you type. Applies to new editors." />
+                        </StackPanel>
+                    </CheckBox>
+                    <Grid Margin="0,5,0,2">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Code text size" />
+                            <TextBlock Style="{StaticResource Hint}" Text="In the editor: Ctrl+wheel or Ctrl +/−, Ctrl+0 resets." />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Slider x:Name="FontSizeSlider" Width="130" Minimum="8" Maximum="32" IsSnapToTickEnabled="True"
+                                    TickFrequency="1" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Value, ElementName=FontSizeSlider}" Width="24" TextAlignment="Right"
+                                       VerticalAlignment="Center" Foreground="{StaticResource TextDimBrush}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Appearance" Style="{StaticResource Caption}" Margin="1,14,0,3" />
+                    <CheckBox x:Name="StarfieldBox" Style="{StaticResource Row}"
+                              Content="Show stars in the background"
+                              Checked="Appearance_Changed" Unchecked="Appearance_Changed" />
+                    <CheckBox x:Name="AnimationsBox" Style="{StaticResource Row}"
+                              IsEnabled="{Binding IsChecked, ElementName=StarfieldBox}"
+                              Checked="Appearance_Changed" Unchecked="Appearance_Changed">
+                        <StackPanel>
+                            <TextBlock Text="Extra animations" />
+                            <TextBlock Style="{StaticResource Hint}" Text="Shooting stars and twinkling. Uses a little CPU." />
+                        </StackPanel>
+                    </CheckBox>
+                    <CheckBox x:Name="GpuBox" Style="{StaticResource Row}" Checked="Gpu_Changed" Unchecked="Gpu_Changed">
+                        <StackPanel>
+                            <TextBlock Text="GPU rendering" />
+                            <TextBlock x:Name="GpuHint" Style="{StaticResource Hint}" />
+                        </StackPanel>
+                    </CheckBox>
+
+                    <TextBlock Text="Files" Style="{StaticResource Caption}" Margin="1,14,0,3" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Open features folder" Style="{StaticResource OutlineButton}" Click="OpenFeatures_Click" />
+                        <Button Content="Open settings.json" Style="{StaticResource OutlineButton}" Margin="8,0,0,0"
+                                Click="OpenSettingsJson_Click" />
+                    </StackPanel>
+
+                    <TextBlock Text="About" Style="{StaticResource Caption}" Margin="1,14,0,3" />
+                    <Border CornerRadius="7" Padding="10,7" Background="{StaticResource FieldBrush}"
+                            BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+                        <DockPanel>
+                            <ui:OrbitGlyph IsAnimated="False" Margin="0,0,12,0" VerticalAlignment="Center" />
+                            <TextBlock x:Name="VersionText" DockPanel.Dock="Right" VerticalAlignment="Center"
+                                       FontSize="12" Foreground="{StaticResource TextFaintBrush}" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="CommandOrbit" FontWeight="SemiBold" />
+                                <TextBlock Text="Created by Khôra" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,1,0,0" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Border Grid.Row="2" Height="1" VerticalAlignment="Top" Margin="0,0,14,0" Background="{StaticResource LineBrush}" />
+
+            <Grid Grid.Row="2" Margin="0,12,14,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="StatusText" VerticalAlignment="Center" FontSize="12"
+                           Foreground="{StaticResource TextDimBrush}" TextWrapping="Wrap" Margin="0,0,12,0" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="RestartButton" Content="Restart now" Style="{StaticResource OutlineButton}"
+                            Margin="0,0,8,0" Visibility="Collapsed" Click="Restart_Click" />
+                    <Button x:Name="CancelButton" Content="Cancel" Style="{StaticResource GhostButton}" Click="Cancel_Click" />
+                    <Button Content="Save" Style="{StaticResource AccentButton}" Margin="8,0,0,0" Click="Save_Click" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,43 @@
+<Window x:Class="CommandOrbit.UI.SplashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:CommandOrbit.UI"
+        Title="CommandOrbit"
+        Style="{StaticResource OrbitWindow}"
+        Width="480" Height="300" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" Topmost="True" ShowActivated="False">
+
+    <Grid x:Name="Root">
+        <ui:Starfield x:Name="Stars" Density="0.8" />
+
+        <Grid Margin="30,28,30,18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Horizontal">
+                <ui:OrbitGlyph x:Name="Glyph" Width="46" Height="46" VerticalAlignment="Center" />
+                <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="CommandOrbit" FontSize="21" FontWeight="SemiBold" />
+                    <TextBlock x:Name="Subtitle" Text="Starting up" FontSize="12"
+                               Foreground="{StaticResource TextDimBrush}" Margin="1,2,0,0" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel x:Name="Steps" Grid.Row="1" VerticalAlignment="Bottom" Margin="2,0,0,14" />
+
+            <Grid x:Name="Track" Grid.Row="2" Height="1" Background="{StaticResource LineBrush}">
+                <Border x:Name="Bar" HorizontalAlignment="Left" Width="0" Background="{StaticResource AccentBrush}" />
+            </Grid>
+
+            <Grid Grid.Row="3" Margin="0,10,0,0">
+                <TextBlock Text="Created by Khôra" FontSize="11.5" Foreground="{StaticResource TextFaintBrush}" />
+                <TextBlock x:Name="VersionText" HorizontalAlignment="Right" FontSize="11.5"
+                           Foreground="{StaticResource TextFaintBrush}" />
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

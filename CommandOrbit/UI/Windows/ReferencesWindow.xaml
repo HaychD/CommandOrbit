@@ -1,0 +1,143 @@
+<Window x:Class="CommandOrbit.UI.ReferencesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:CommandOrbit.UI"
+        xmlns:core="clr-namespace:CommandOrbit.Core"
+        Title="CommandOrbit · References"
+        Style="{StaticResource OrbitWindow}"
+        Width="560" Height="580" MinWidth="460" MinHeight="420" FontSize="12.5"
+        ResizeMode="CanResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <Window.Resources>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Foreground" Value="{StaticResource TextFaintBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+    <ui:Starfield x:Name="Stars" Density="0.5" />
+    <Grid Margin="20,0,20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Height="44" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+            <TextBlock Text="References" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <Button Style="{StaticResource IconButton}" Content="&#xE711;" FontSize="11"
+                    HorizontalAlignment="Right" ToolTip="Close  (Esc)" Click="Cancel_Click" />
+        </Grid>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="Used by this feature" Style="{StaticResource Caption}" />
+            <Border CornerRadius="6" Background="{StaticResource FieldBrush}" BorderBrush="{StaticResource LineBrush}"
+                    BorderThickness="1" Padding="4" MinHeight="40">
+                <Grid>
+                    <TextBlock x:Name="EmptyText" Style="{StaticResource Hint}" Margin="8,6" VerticalAlignment="Center"
+                               Text="None. All of .NET 10 (plus WPF and WinForms) is already available: just add a using." />
+                    <ListBox x:Name="CurrentList" Style="{StaticResource OrbitList}" MaxHeight="150"
+                             ItemContainerStyle="{StaticResource OrbitItem}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="-4,-4">
+                                    <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE711;"
+                                            FontSize="9" Width="26" Height="24" ToolTip="Remove" Click="Remove_Click" />
+                                    <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding Detail}" Margin="10,0,8,0" VerticalAlignment="Center"
+                                               Foreground="{StaticResource TextFaintBrush}" FontSize="11.5"
+                                               TextTrimming="CharacterEllipsis" />
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+        </StackPanel>
+
+        <DockPanel Grid.Row="2" Margin="0,14,0,0">
+            <Button DockPanel.Dock="Right" Content="Add DLL file…" Style="{StaticResource OutlineButton}" Click="AddFile_Click" />
+            <TextBlock Style="{StaticResource Hint}" VerticalAlignment="Center" Margin="1,0,12,0"
+                       Text="A DLL you have: it's copied into the feature's lib folder when you save." />
+        </DockPanel>
+
+        <StackPanel Grid.Row="3" Margin="0,16,0,0">
+            <TextBlock Text="Search NuGet" Style="{StaticResource Caption}" />
+            <DockPanel>
+                <Button x:Name="SearchButton" DockPanel.Dock="Right" Content="Search" Style="{StaticResource OutlineButton}"
+                        Margin="8,0,0,0" Click="Search_Click" />
+                <TextBox x:Name="SearchBox" Style="{StaticResource FieldBox}" KeyDown="SearchBox_KeyDown" />
+            </DockPanel>
+        </StackPanel>
+
+        <ListBox x:Name="ResultsList" Grid.Row="4" Margin="0,8,0,0" Style="{StaticResource OrbitList}"
+                 ItemContainerStyle="{StaticResource OrbitItem}">
+            <ListBox.ItemTemplate>
+                <DataTemplate DataType="{x:Type core:PackageInfo}">
+                    <DockPanel Margin="-4,-2">
+                        <Button DockPanel.Dock="Right" Content="Add" Style="{StaticResource OutlineButton}" Padding="12,3"
+                                VerticalAlignment="Center" Margin="10,0,0,0" Click="Install_Click" />
+                        <StackPanel>
+                            <TextBlock>
+                                <Run Text="{Binding Id, Mode=OneWay}" FontWeight="SemiBold" />
+                                <Run Text="{Binding Version, Mode=OneWay}" Foreground="{StaticResource TextDimBrush}" />
+                                <Run Text="  " />
+                                <Run Text="{Binding DownloadsText, Mode=OneWay}" Foreground="{StaticResource TextFaintBrush}" FontSize="11" />
+                            </TextBlock>
+                            <TextBlock Text="{Binding Description}" Style="{StaticResource Hint}" Margin="0,2,0,0"
+                                       MaxHeight="30" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </DockPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Grid Grid.Row="5" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <DockPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                <Ellipse x:Name="StatusDot" Width="6" Height="6" Fill="{StaticResource TextFaintBrush}" Margin="2,0,10,0" />
+                <TextBlock x:Name="StatusText" Foreground="{StaticResource TextDimBrush}" TextTrimming="CharacterEllipsis" />
+            </DockPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancel" Style="{StaticResource GhostButton}" Click="Cancel_Click" />
+                <Button Content="Done" Style="{StaticResource AccentButton}" Margin="8,0,0,0" Click="Done_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+
+    <Grid x:Name="BusyOverlay" Margin="0,44,0,0" Background="#D90E1014" Visibility="Collapsed" Opacity="0">
+        <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineStrongBrush}" BorderThickness="1"
+                CornerRadius="8" Padding="22,18" Width="400" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel>
+                <DockPanel>
+                    <Grid Width="18" Height="18" Margin="0,0,12,0" VerticalAlignment="Center">
+                        <Ellipse Stroke="{StaticResource LineStrongBrush}" StrokeThickness="2" />
+                        <Path Stroke="{StaticResource TextBrush}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              Data="M 9,1 A 8,8 0 0 1 17,9" RenderTransformOrigin="0.5,0.5">
+                            <Path.RenderTransform>
+                                <RotateTransform x:Name="SpinnerAngle" />
+                            </Path.RenderTransform>
+                        </Path>
+                    </Grid>
+                    <TextBlock x:Name="BusyTitle" Text="Downloading" FontSize="13.5" FontWeight="SemiBold" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+                <TextBlock x:Name="BusyDetail" Margin="30,8,0,0" Foreground="{StaticResource TextDimBrush}" TextTrimming="CharacterEllipsis" />
+                <TextBlock x:Name="BusyCount" Margin="30,2,0,0" Style="{StaticResource Hint}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                <Button x:Name="CancelDownloadButton" Content="Cancel" Style="{StaticResource GhostButton}" HorizontalAlignment="Right" Margin="0,14,0,0"
+                        Click="CancelDownload_Click" />
+            </StackPanel>
+        </Border>
+    </Grid>
+    </Grid>
+</Window>
