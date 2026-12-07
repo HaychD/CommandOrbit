@@ -1,7 +1,7 @@
 # CommandOrbit
 
 A keyboard launcher for Windows where every command is a small C# script you write yourself, called a
-feature.
+feature (as simple as that sounds lol).
 
 Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd>, type part of a name and press <kbd>Enter</kbd>.
 CommandOrbit compiles the feature if it changed and runs it. Features are written and edited inside the app.
