@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.3.5
+
+### Changed
+
+- If a feature ignores <kbd>Esc</kbd> for five seconds, the status line says so, instead of staying on
+  "Cancel requested…".
+
+### Fixed
+
+- A feature that finished without showing anything (for example one that only opens a website) left
+  "Running …" in the launcher's status line the next time it was opened. It now says the feature finished.
+- Process handles from `ctx.Open`, the tray menu, Settings and restarting were not released straight away.
+- A light square appeared in the editor's bottom-right corner when both scrollbars showed, which happens
+  at larger text sizes. The same square could appear in any other scrolling area.
+
 ## 1.3.0
 
 ### Added
