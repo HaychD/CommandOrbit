@@ -24,7 +24,7 @@ public partial class App
         menu.Items.Add("Settings…", null, (_, _) => OpenSettings());
 
         menu.Items.Add("Open features folder", null, (_, _) =>
-            Process.Start(new ProcessStartInfo(AppPaths.Features) { UseShellExecute = true }));
+            Process.Start(new ProcessStartInfo(AppPaths.Features) { UseShellExecute = true })?.Dispose());
 
         menu.Items.Add(new WF.ToolStripSeparator());
         menu.Items.Add("Exit", null, (_, _) => Shutdown());

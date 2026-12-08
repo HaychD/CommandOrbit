@@ -76,6 +76,7 @@ public partial class LauncherWindow
                     SetStatus($"{feature.Name} finished.");
                     break;
                 case null:
+                    SetStatus($"{feature.Name} finished.");
                     HideLauncher();
                     break;
                 case OperationCanceledException:
@@ -104,6 +105,20 @@ public partial class LauncherWindow
             _store.Reload();
             SetQueryAndRefresh("");
         }
+    }
+
+    private async void RequestCancel()
+    {
+        var cts = _runCts;
+
+        if(cts is null || cts.IsCancellationRequested) return;
+
+        cts.Cancel();
+        SetStatus("Cancel requested…");
+        await Task.Delay(5000);
+
+        if(_runCts == cts && _prompt is null)
+            SetStatus($"{_runningName} is ignoring the cancel. Exit CommandOrbit from the tray to stop it.", warn: true);
     }
 
     private event Action? OutputShown;

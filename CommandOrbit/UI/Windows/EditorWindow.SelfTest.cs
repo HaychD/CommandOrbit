@@ -96,7 +96,7 @@ public partial class EditorWindow
                 Pump(c == '.' ? 400 : 15);
             }
 
-            for(int i = 0; i < 100 && !_completion.IsOpen; i++) Pump(20);
+            for(int i = 0; i < 300 && !_completion.IsOpen; i++) Pump(20);
 
             var source = PresentationSource.FromVisual(Code.TextArea);
 

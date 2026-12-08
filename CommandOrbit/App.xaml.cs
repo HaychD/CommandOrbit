@@ -264,7 +264,7 @@ public partial class App : Application
 
         _instanceMutex?.Dispose();
         _instanceMutex = null;
-        Process.Start(new ProcessStartInfo(exe, args) { UseShellExecute = false });
+        Process.Start(new ProcessStartInfo(exe, args) { UseShellExecute = false })?.Dispose();
         Shutdown();
     }
 

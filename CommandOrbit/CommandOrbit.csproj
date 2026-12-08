@@ -13,7 +13,7 @@
     <ApplicationIcon>Assets\CommandOrbit.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <NoWarn>$(NoWarn);WFO0003</NoWarn>
-    <Version>1.3.0</Version>
+    <Version>1.3.5</Version>
     <Authors>Khôra</Authors>
     <Product>CommandOrbit</Product>
     <Copyright>Created by Khôra</Copyright>

@@ -127,10 +127,10 @@ public partial class SettingsWindow : Window
     }
 
     private void OpenFeatures_Click(object sender, RoutedEventArgs e) =>
-        Process.Start(new ProcessStartInfo(AppPaths.Features) { UseShellExecute = true });
+        Process.Start(new ProcessStartInfo(AppPaths.Features) { UseShellExecute = true })?.Dispose();
 
     private void OpenSettingsJson_Click(object sender, RoutedEventArgs e) =>
-        Process.Start(new ProcessStartInfo("notepad.exe", $"\"{AppPaths.SettingsFile}\"") { UseShellExecute = true });
+        Process.Start(new ProcessStartInfo("notepad.exe", $"\"{AppPaths.SettingsFile}\"") { UseShellExecute = true })?.Dispose();
 
     private void Cancel_Click(object sender, RoutedEventArgs e) => Close();
 

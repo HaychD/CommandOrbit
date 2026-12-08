@@ -254,7 +254,7 @@ public partial class LauncherWindow : Window, IOrbitHost
         {
             case Key.Escape:
                 if(_mode is Mode.Ask or Mode.Choose) CompletePrompt(null);
-                else if(_mode == Mode.Running) { _runCts?.Cancel(); SetStatus("Cancel requested…"); }
+                else if(_mode == Mode.Running) RequestCancel();
                 else if(OutputPanel.Visibility == Visibility.Visible) HideOutput();
                 else if(SearchBox.Text.Length > 0) SetQueryAndRefresh("");
                 else HideLauncher();

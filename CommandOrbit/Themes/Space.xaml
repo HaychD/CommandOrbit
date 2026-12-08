@@ -331,6 +331,12 @@
     </Style>
 
     <!-- Scrollbars -->
+    <Style TargetType="ScrollViewer">
+        <Style.Resources>
+            <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="Transparent" />
+        </Style.Resources>
+    </Style>
+
     <ControlTemplate x:Key="ThumbTemplate" TargetType="Thumb">
         <Border CornerRadius="2" Background="#26FFFFFF" />
     </ControlTemplate>

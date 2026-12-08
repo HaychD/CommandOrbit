@@ -66,7 +66,7 @@ public sealed class OrbitContext
 
         if(!string.IsNullOrEmpty(arguments)) psi.Arguments = arguments;
 
-        Process.Start(psi);
+        Process.Start(psi)?.Dispose();
     }
 
     /// <summary>Throws <see cref="OperationCanceledException"/> if the user pressed Esc.</summary>
