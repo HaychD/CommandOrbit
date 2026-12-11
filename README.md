@@ -1,7 +1,7 @@
 # CommandOrbit
 
 A keyboard launcher for Windows where every command is a small C# script you write yourself, called a
-feature (as simple as that sounds lol).
+feature or OrbitFeature (as simple as that sounds lol).
 
 Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd>, type part of a name and press <kbd>Enter</kbd>.
 CommandOrbit compiles the feature if it changed and runs it. Features are written and edited inside the app.
@@ -16,7 +16,7 @@ CommandOrbit compiles the feature if it changed and runs it. Features are writte
 - Built-in editor with code completion, syntax highlighting and error checking.
 - Features can use DLLs from disk or packages from NuGet.
 - Works at any display scale and on small screens.
-- Uses about 25–30 MB of memory while idle in the tray.
+- Uses about 15–25 MB of memory while idle in the tray.
 
 It comes with five example features: Base64, New GUID, SHA-256 Hash, Unix Time and Open Features Folder.
 
