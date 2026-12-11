@@ -13,14 +13,14 @@
     <ApplicationIcon>Assets\CommandOrbit.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <NoWarn>$(NoWarn);WFO0003</NoWarn>
-    <Version>1.3.5</Version>
+    <Version>1.3.6</Version>
     <Authors>Khôra</Authors>
     <Product>CommandOrbit</Product>
     <Copyright>Created by Khôra</Copyright>
 
     <ServerGarbageCollection>false</ServerGarbageCollection>
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
-    <TieredPGO>true</TieredPGO>
+    <TieredPGO>false</TieredPGO>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
 

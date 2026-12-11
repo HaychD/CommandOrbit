@@ -76,6 +76,7 @@ public partial class LauncherWindow : Window, IOrbitHost
         if(_prompt is not null) CompletePrompt(null);
 
         Hide();
+        IdleTrim.Schedule();
     }
 
     private double _budget = double.PositiveInfinity;

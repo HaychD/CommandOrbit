@@ -223,12 +223,7 @@ public partial class App : Application
             await boot.Done();
 
             await boot.FinishAsync();
-
-            if(splashOn)
-            {
-                await Task.Delay(800);
-                GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
-            }
+            IdleTrim.Schedule();
 
             if(hotkeyError is not null)
                 Balloon(hotkeyError + " Change it in Settings (right-click the tray icon).", warning: true);
@@ -361,7 +356,11 @@ public partial class App : Application
         }
 
         _editor = new EditorWindow(Store, feature, suggestedName);
-        _editor.Closed += (_, _) => _editor = null;
+        _editor.Closed += (_, _) =>
+        {
+            _editor = null;
+            IdleTrim.Schedule();
+        };
 
         _editor.RunRequested += f =>
         {
@@ -384,7 +383,11 @@ public partial class App : Application
         }
 
         _settingsWindow = new SettingsWindow();
-        _settingsWindow.Closed += (_, _) => _settingsWindow = null;
+        _settingsWindow.Closed += (_, _) =>
+        {
+            _settingsWindow = null;
+            IdleTrim.Schedule();
+        };
         _settingsWindow.Show();
         _settingsWindow.Activate();
     }

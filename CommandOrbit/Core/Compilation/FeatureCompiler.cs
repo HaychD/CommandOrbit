@@ -1,4 +1,3 @@
-using System.Runtime;
 using System.Text;
 using CommandOrbit.Sdk;
 using Microsoft.CodeAnalysis;
@@ -216,7 +215,6 @@ internal static partial class FeatureCompiler
             ReleaseExtras();
         }
 
-        GCSettings.LargeObjectHeapCompactionMode = GCLargeObjectHeapCompactionMode.CompactOnce;
-        GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, blocking: true, compacting: true);
+        GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
     }
 }
