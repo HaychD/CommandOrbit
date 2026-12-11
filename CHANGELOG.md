@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.6
+
+### Changed
+
+- Uses less memory while idle. Memory from opening the launcher was only freed once something else
+  needed it, so it grew by about 3 MB each time the launcher opened. It is now freed a couple of seconds
+  after the launcher hides or the editor or Settings closes.
+- After compiling or code completion, the compiler now hands about 14 MB of unused memory back to Windows
+  when it is released, instead of keeping it reserved.
+
 ## 1.3.5
 
 ### Changed
