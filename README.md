@@ -12,7 +12,7 @@ CommandOrbit compiles the feature if it changed and runs it. Features are writte
 
 ## Highlights
 
-- Features are plain C# 14 on .NET 10.
+- Features are plain C# 15 on .NET 11.
 - Built-in editor with code completion, syntax highlighting and error checking.
 - Features can use DLLs from disk or packages from NuGet.
 - Works at any display scale and on small screens.
@@ -54,7 +54,7 @@ On a 1024 × 600 screen:
 
 ## Building
 
-You need Windows 10 or 11 (64-bit or 32-bit) and the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+You need Windows 10 or 11 (64-bit or 32-bit) and the [.NET 11 SDK](https://dotnet.microsoft.com/download).
 
 ```powershell
 git clone <this repo>
@@ -69,8 +69,8 @@ dotnet publish CommandOrbit\CommandOrbit.csproj -p:PublishProfile=SingleFile
 dotnet publish CommandOrbit\CommandOrbit.csproj -p:PublishProfile=FrameworkDependent
 ```
 
-`SingleFile` (~70 MB, in `bin\publish`) runs anywhere. `FrameworkDependent` (~10 MB, in `bin\publish-lite`)
-needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0). On first launch the
+`SingleFile` (~75 MB, in `bin\publish`) runs anywhere. `FrameworkDependent` (~11 MB, in `bin\publish-lite`)
+needs the [.NET 11 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/11.0). On first launch the
 exe unpacks itself to `%TEMP%\.net\CommandOrbit`, because the compiler needs the framework files on disk.
 
 For 32-bit Windows, use `SingleFile-x86` or `FrameworkDependent-x86` instead. They publish to
@@ -203,5 +203,5 @@ CommandOrbit/
 └─ Themes, Assets      styles, syntax colours, icon
 ```
 
-Built with .NET 10, WPF, [Roslyn](https://github.com/dotnet/roslyn) and
+Built with .NET 11, WPF, [Roslyn](https://github.com/dotnet/roslyn) and
 [AvalonEdit](https://github.com/icsharpcode/AvalonEdit). See [CHANGELOG.md](CHANGELOG.md) for changes.
