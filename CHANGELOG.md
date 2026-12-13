@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.4.0
+
+### Changed
+
+- Runs on .NET 11, so the `FrameworkDependent` builds now need the .NET 11 Desktop Runtime.
+- Features are written in C# 15, which adds union types and arguments in collection expressions
+  (`[with(capacity: 10), ..items]`). Features are recompiled once after updating.
+- NuGet packages are matched against the .NET version CommandOrbit runs on.
+- The compiler (Roslyn 5.12) keeps about 2 MB more in memory after it has been used and released.
+
+### Fixed
+
+- A feature that failed with its own timeout or cancellation, such as an `HttpClient` timeout, was reported
+  as "was cancelled" even though <kbd>Esc</kbd> wasn't pressed. It now shows the error.
+- An unexpected response from nuget.org left a search stuck on "Searching…".
+- `--selftest` reported "ALL PASSED" even when one of the window tests failed.
+
 ## 1.3.6
 
 ### Changed
