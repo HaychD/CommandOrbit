@@ -138,10 +138,16 @@ public partial class ReferencesWindow : Window
             SetStatus(results.Count == 0 ? "No packages found." : $"{results.Count} packages. Add one to use it.", "TextFaintBrush");
         }
         catch(OperationCanceledException) when(ct.IsCancellationRequested) { }
-        catch(Exception ex) when(ex is HttpRequestException or OperationCanceledException or System.Text.Json.JsonException or KeyNotFoundException)
+        catch(Exception ex)
         {
             AppPaths.Log(ex, "NuGet search");
-            SetStatus(ex is OperationCanceledException ? "nuget.org didn't respond in time. Try again." : "Couldn't reach nuget.org. Check your connection.", "DangerBrush");
+
+            SetStatus(ex switch
+            {
+                OperationCanceledException => "nuget.org didn't respond in time. Try again.",
+                HttpRequestException => "Couldn't reach nuget.org. Check your connection.",
+                _ => "nuget.org sent a response CommandOrbit couldn't read. Try again later.",
+            }, "DangerBrush");
         }
     }
 
@@ -160,7 +166,7 @@ public partial class ReferencesWindow : Window
             Add(reference);
 
             SetStatus(resolved.Dlls.Count == 0
-                ? $"Added {package.Id}, but it has no DLLs for .NET 10."
+                ? $"Added {package.Id}, but it has no DLLs for {AppInfo.Runtime}."
                 : $"Added {package.Id} ({resolved.Dlls.Count} DLL{(resolved.Dlls.Count == 1 ? "" : "s")}).",
                 resolved.Dlls.Count == 0 ? "WarningBrush" : "SuccessBrush");
         }

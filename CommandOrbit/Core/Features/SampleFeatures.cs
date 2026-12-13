@@ -20,8 +20,8 @@ public static class SampleFeatures
         // System, System.IO, System.Linq, System.Text, System.Collections.Generic,
         // System.Threading.Tasks and CommandOrbit.Sdk are imported automatically.
         //
-        // Written in C# 14 on .NET 10: the same language version and runtime that
-        // CommandOrbit itself is built with, so any C# 14 feature works here.
+        // Written in C# 15 on .NET 11: the same language version and runtime that
+        // CommandOrbit itself is built with, so any C# 15 feature works here.
         // (Unsafe code is not allowed.)
 
         public class Feature : IOrbitFeature

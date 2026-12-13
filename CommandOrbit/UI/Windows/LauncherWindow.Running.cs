@@ -79,7 +79,7 @@ public partial class LauncherWindow
                     SetStatus($"{feature.Name} finished.");
                     HideLauncher();
                     break;
-                case OperationCanceledException:
+                case OperationCanceledException when _runCts.IsCancellationRequested:
                     SetStatus($"{feature.Name} was cancelled.", warn: true);
                     break;
                 default:

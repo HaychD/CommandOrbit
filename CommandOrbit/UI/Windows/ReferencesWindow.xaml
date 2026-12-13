@@ -42,7 +42,7 @@
                     BorderThickness="1" Padding="4" MinHeight="40">
                 <Grid>
                     <TextBlock x:Name="EmptyText" Style="{StaticResource Hint}" Margin="8,6" VerticalAlignment="Center"
-                               Text="None. All of .NET 10 (plus WPF and WinForms) is already available: just add a using." />
+                               Text="None. All of .NET (plus WPF and WinForms) is already available: just add a using." />
                     <ListBox x:Name="CurrentList" Style="{StaticResource OrbitList}" MaxHeight="150"
                              ItemContainerStyle="{StaticResource OrbitItem}">
                         <ListBox.ItemTemplate>

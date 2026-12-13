@@ -10,7 +10,6 @@ public static class NuGetClient
     private const string ServiceIndex = "https://api.nuget.org/v3/index.json";
     private const string FlatContainer = "https://api.nuget.org/v3-flatcontainer/";
     private const string FallbackSearch = "https://azuresearch-usnc.nuget.org/query";
-    private const string Tfm = "net10.0";
     private static string? _searchUrl;
 
     private static HttpClient NewClient()
@@ -301,7 +300,7 @@ public static class NuGetClient
             return Version.TryParse(tfm[10..], out var c) ? 1000 + c.Major * 20 + c.Minor : 0;
 
         if(tfm.StartsWith("net", StringComparison.Ordinal) && tfm.Contains('.')
-            && Version.TryParse(tfm[3..], out var n) && n.Major >= 5 && n <= Version.Parse(Tfm[3..]))
+            && Version.TryParse(tfm[3..], out var n) && n.Major >= 5 && n <= Version.Parse(AppInfo.TargetFramework[3..]))
             return 1000 + n.Major * 20 + n.Minor + (windows ? 5 : 0);
 
         return 0;

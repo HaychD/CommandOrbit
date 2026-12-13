@@ -113,6 +113,9 @@ public partial class App : Application
                 report += $"FAIL  windows: {ex}\n";
             }
 
+            if(report.Contains("\nFAIL ", StringComparison.Ordinal) && report.StartsWith("ALL PASSED", StringComparison.Ordinal))
+                report = "SOME FAILED" + report["ALL PASSED".Length..];
+
             File.WriteAllText(e.Args[1], report);
             Shutdown();
             return;

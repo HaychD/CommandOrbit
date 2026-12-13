@@ -18,7 +18,7 @@ internal static partial class FeatureCompiler
         global using CommandOrbit.Sdk;
         """;
 
-    internal const LanguageVersion ScriptLanguage = LanguageVersion.CSharp14;
+    internal const LanguageVersion ScriptLanguage = LanguageVersion.CSharp15;
 
     private static readonly TimeSpan IdleRelease = TimeSpan.FromSeconds(90);
 

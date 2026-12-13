@@ -66,6 +66,18 @@ internal static class SelfTest
                     public void Run(OrbitContext ctx) { Name = "a"; }
                 }
                 """, true))
+            .Append(("CSharp15", """
+                public union Pet(int, string);
+                public class Feature : IOrbitFeature
+                {
+                    public void Run(OrbitContext ctx)
+                    {
+                        List<string> names = [with(capacity: 2), "a", "b"];
+                        Pet pet = names[0];
+                        ctx.Notify(pet switch { int i => i.ToString(), string s => s });
+                    }
+                }
+                """, true))
             .Append(("Namespaced","namespace A.B { public class Outer { public class F : IOrbitFeature { public void Run(OrbitContext c) { } } } }", true));
 
         foreach(var (name, code, shouldCompile) in cases)
@@ -174,14 +186,14 @@ internal static class SelfTest
                         w.Write(text);
                     }
 
-                    Add("Demo.nuspec", """
+                    Add("Demo.nuspec", $"""
                         <?xml version="1.0"?>
                         <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd"><metadata><id>Demo</id><version>1.0.0</version>
                         <dependencies>
                           <group targetFramework=".NETFramework4.6.2"><dependency id="Old" version="1.0.0" /></group>
                           <group targetFramework=".NETStandard2.0"><dependency id="Std" version="2.0.0" /></group>
                           <group targetFramework="net8.0"><dependency id="Modern" version="[3.1, 4.0)" /><dependency id="Exact" version="[5.0]" /></group>
-                          <group targetFramework="net11.0"><dependency id="Future" version="1.0.0" /></group>
+                          <group targetFramework="net{Environment.Version.Major + 1}.0"><dependency id="Future" version="1.0.0" /></group>
                         </dependencies></metadata></package>
                         """);
 
@@ -235,10 +247,10 @@ internal static class SelfTest
 
             if(depText != "Modern@3.1.0,Exact@5.0.0") fails.Add($"deps were [{depText}]");
 
-            if(NuGetClient.FrameworkScore("net10.0-windows") <= NuGetClient.FrameworkScore("net10.0")
-                || NuGetClient.FrameworkScore("net10.0") <= NuGetClient.FrameworkScore("netcoreapp3.1")
+            if(NuGetClient.FrameworkScore(AppInfo.TargetFramework + "-windows") <= NuGetClient.FrameworkScore(AppInfo.TargetFramework)
+                || NuGetClient.FrameworkScore(AppInfo.TargetFramework) <= NuGetClient.FrameworkScore("netcoreapp3.1")
                 || NuGetClient.FrameworkScore("netcoreapp3.1") <= NuGetClient.FrameworkScore("netstandard2.1")
-                || NuGetClient.FrameworkScore("net472") != 0 || NuGetClient.FrameworkScore("net11.0") != 0
+                || NuGetClient.FrameworkScore("net472") != 0 || NuGetClient.FrameworkScore($"net{Environment.Version.Major + 1}.0") != 0
                 || NuGetClient.FrameworkScore("net9.0-ios18.0") != 0)
                 fails.Add("framework ranking");
 
